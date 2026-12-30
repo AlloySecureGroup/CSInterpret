@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Run with:  CsInterp.exe example.xml /p:Name=World -->
+<Scripts>
+
+  <Script><![CDATA[
+    // Plain C#. No escaping needed for <, > or &&.
+    class Greeter
+    {
+        public string Greet(string who) { return "Hello, " + who; }
+    }
+
+    var name = Expand("$(Name)");
+    if (name.Length == 0 && 1 < 2) name = "from XML";
+  ]]></Script>
+
+  <Script><![CDATA[
+    // Variables and classes from the section above are still available.
+    Print(new Greeter().Greet(name));
+    var squares = Enumerable.Range(1, 5).Select(n => n * n);
+    Print("squares: " + string.Join(", ", squares));
+  ]]></Script>
+
+</Scripts>
